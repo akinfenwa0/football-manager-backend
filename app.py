@@ -70,4 +70,40 @@ def add_player():
 
 
 if __name__ == "__main__":
+    app.run(debug=True)            "name": player["name"],
+            "position": player["position"],
+            "rating": player["rating"]
+        })
+
+    return jsonify(result)
+
+
+@app.route("/players", methods=["POST"])
+def add_player():
+    data = request.get_json()
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        INSERT INTO players(name, position, rating)
+        VALUES (?, ?, ?)
+        """,
+        (
+            data["name"],
+            data["position"],
+            data["rating"]
+        )
+    )
+
+    connection.commit()
+    connection.close()
+
+    return jsonify({
+        "message": "Player added successfully!"
+    })
+
+
+if __name__ == "__main__":
     app.run(debug=True)
